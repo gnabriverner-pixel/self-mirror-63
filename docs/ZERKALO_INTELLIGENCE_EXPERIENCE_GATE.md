@@ -55,3 +55,38 @@
 - P3 (product/sales): один оффер, платёжный стенд, измерение воронки и фактических затрат; никакой масштабной рекламы, тарифной сетки или рассылок до качества и согласованного выпуска. Коммерческие гипотезы проверять поведением реальных пользователей после выпуска, не считать synthetic judgments продажами.
 
 GO сейчас: P0 canonical gate + R&D, без production. NO-GO: масштабирование, публикация, активные продажи до исправления канона и технической приёмки. Внешние оценки/рынок/смысловая валидность не проверены. Архив калькулятора не объявлен текущим production без сверки. Контракт допускает дальнейшее улучшение, но не заменяет принятый протокол.
+
+
+---
+
+## E. Product authority correction & value delivery — 2026-12-05
+
+**Status: DONOR / R&D; NOT production authority.** Sections above retain the historical Lovable diagnosis. The earlier P0 direction to implement a second React calculation engine is superseded. Do not fork or rewrite the canonical DCS engine.
+
+### Authoritative path
+- Web: [Zerkalo/main](https://github.com/gnabriverner-pixel/Zerkalo), user interface / API gateway.
+- DCS: [digital-code-system/release/routerai-acceptance](https://github.com/gnabriverner-pixel/digital-code-system/tree/release/routerai-acceptance), calculation, interpretation, existing RouterAI integration.
+- [Harness PROJECT_CONTEXT](https://github.com/gnabriverner-pixel/digital-code-system/blob/release/routerai-acceptance/docs/harness/PROJECT_CONTEXT.md) identifies Web `064ca96c54153d0bc3b967b65f09ad5aa8b7aca4` / DCS `de78eb346a32da5b9f2fe6b5d40e10c85309c93f` as frozen production pair. Web DEPLOYMENT_MANIFEST records older pair ee44fcd / fe67002. Live /health could not be read in this session; do not claim either pair is current live runtime without verification. Actual live SHA and active flags must be established by the assigned executor using the existing harness.
+- [Repository authority map](https://github.com/gnabriverner-pixel/digital-code-system/blob/release/routerai-acceptance/docs/REPOSITORY_AUTHORITY_MAP.md) classifies prototype repos as donor/hold.
+- Existing [interpretation V2](https://github.com/gnabriverner-pixel/digital-code-system/blob/main/docs/DIGITAL_CODE_INTERPRETATION_SYSTEM_V2.md) and [commercial architecture](https://github.com/gnabriverner-pixel/digital-code-system/blob/main/docs/PRODUCT_STRATEGY_AND_COMMERCIAL_ARCHITECTURE_2026-09-13.md) are reuse sources, not permission to ship. Do not rebuild their already specified functions.
+
+### Realized assets / evidence
+All runnable fixtures, validators and receipts are now in [experiments/meeting-rnd/release_gate](../experiments/meeting-rnd/release_gate/). The 100 synthetic dates have no owner date. Archive calculator hash d2392ff4594038a37f180af597a09c1d95052669ca497a1e0576d350c16e8ab1; self-test PASS.
+- `python parity_audit.py --archive-reference /path/to/core/02_dc_calc.py`: 500/500 archive-reference chains, exit 0.
+- Same command plus `--self-test-negative`: 1 injected mismatch, exit 1. This verifies audit detection, not live product correctness.
+- `node --test reflection-gate.test.mjs`: 12/12, structure/provenance only.
+- `python parity_audit.py --repo /path/to/clean/digital-code-system --expected-sha <exact SHA>` and optional separate `--v41`: prepared actual-engine audit; requires trusted clean checkout and appropriate local environment; not run on actual DCS in this session.
+- Static replay of extracted default `engine.py` formulas at DCS de78eb3: 78/100 Expression (ЧВ) chain mismatches, 0/100 for each other position; 0 root mismatches across all 500. v4.1 method pack source also uses day+month for Expression. Archive protocol v1.4 uses digit sum of day/month. This is a version/authority conflict, not evidence of wrong live output or authorization to edit protected files. Earlier 278/500 mismatch finding concerns only Lovable donor.
+
+### Value delivery backlog (one writing executor at a time)
+| Gate | Concrete value and delivery | Acceptance / boundary |
+|---|---|---|
+| V0 — current authority & parity | One executor (Codex) uses canonical harness, checks live SHA pair/active calculate path, loads existing contracts, runs both relevant offline parity paths, documents exact conflicts and affected interpretation. | Verified checkout, machine-readable receipt; resolve Expression version discrepancy via owner/LAB if confirmed; no protected engine edit or release by this instruction. |
+| V1 — meaningful first reflection | Reuse existing Code V2 producer, 45 position-energy modules/compound knowledge, and established AI gateway. Compare existing output to a grounded, concise hypothesis with an observable marker and one question; improve only demonstrated weak seam. | Same synthetic cases, same inputs, independent contrastive review; no forced certainty, no unsupported source, 0 critical safety/privacy defects; no claim of human validation. |
+| V2 — honest meeting | Port donor interaction patterns, not donor numerology or templates; retain independently generated Myth and Code, existing correction semantics and explicit no-link. | Cases include negation, ambiguous inputs, no-link, same formula/different answers and corrections; validate content independently of structural tests. |
+| V3 — art direction | Reuse approved imagery and two-leaf editorial composition in canonical Web isolated candidate; the rest of the approved flow stays intact. | Compare against actual Web baseline at same viewport; keyboard/focus/AA, reduced motion, mobile 320/390 + physical iPhone, production-like performance; no change if no benefit. |
+| V4 — paid artifact | Reuse existing commercial strategy: one premium «Личная глава», not second atlas product or subscription. Deliver sample from synthetic accepted/rejected hypotheses and a transparent one-off offer after free core value. | No fabricated testimonials, no locked price; production payment/entitlement/refund/delivery tested and explicitly authorized before publication. |
+| V5 — release and actual value | Release only exact accepted Web/DCS pair through existing harness; use existing minimal events and real user feedback/payment confirmations, not synthetic conversion. | Owner approval, rollback, real delivery, then track first-reflection completion, concrete reported value with response coverage, paid conversion/returns and cost per completed artifact. No marketing spend or scale until evidence. |
+
+**Next executable task (only): V0.** All other steps are prepared backlog, not dispatched or implemented. Reuse existing product/sales/design decisions rather than starting a third control plane. The new audit is deliberately offline and does not open network/payment operations.
+

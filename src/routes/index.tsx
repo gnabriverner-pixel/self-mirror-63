@@ -1,6 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import heroImage from "@/assets/mirror-relief-entry.jpg";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ARCHETYPE_LIST } from "@/lib/archetypes";
@@ -66,14 +65,7 @@ function Index() {
     <main className="overflow-x-hidden">
       {/* Тайна */}
       <section className="entry-hall" aria-labelledby="entry-title">
-        <img
-          src={heroImage}
-          alt="Две поверхности музейного рельефа: ключ среди органических линий и собранные каменные формы"
-          width={1600}
-          height={1008}
-          fetchPriority="high"
-          className="entry-exhibit"
-        />
+        <div className="entry-exhibit" aria-hidden="true" />
         <div className="entry-content">
           <p className="entry-tag">Личный миф ∥ Цифровой код</p>
           <h1 id="entry-title">Зеркало себя</h1>

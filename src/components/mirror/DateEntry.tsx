@@ -12,12 +12,15 @@ export function DateEntry({ onSubmit }: { onSubmit: (d: Date) => void }) {
       m = Number(month),
       y = Number(year);
     const date = new Date(y, m - 1, d);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
     if (
       !d ||
       !m ||
       !y ||
       y < 1900 ||
-      y > 2026 ||
+      date > today ||
+      date.getFullYear() !== y ||
       date.getDate() !== d ||
       date.getMonth() !== m - 1
     ) {
@@ -62,7 +65,7 @@ export function DateEntry({ onSubmit }: { onSubmit: (d: Date) => void }) {
           aria-label="Год"
         />
       </div>
-      {error && <p className="mt-4 text-center text-sm text-destructive">{error}</p>}
+      {error && <p role="alert" className="mt-4 text-center text-sm text-destructive">{error}</p>}
       <button
         type="submit"
         className="mt-10 w-full rounded-sm border border-gold/60 bg-gold/10 px-8 py-4 text-xs uppercase tracking-wider-xs text-gold transition-all hover:bg-gold/20 hover:shadow-[var(--shadow-halo)]"

@@ -45,9 +45,7 @@ if (!check) {
 
 if (before !== after) {
   if (before !== null) await writeFile(target, before);
-  console.error(
-    "✖ src/routeTree.gen.ts устарел. Запустите: bun run routes:gen (файл не изменён).",
-  );
+  console.error("✖ src/routeTree.gen.ts устарел. Запустите: bun run routes:gen (файл не изменён).");
   process.exit(1);
 }
 console.log("✓ routeTree.gen.ts актуален");

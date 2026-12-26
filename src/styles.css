@@ -68,6 +68,30 @@
 
 :root {
   --radius: 0.25rem;
+  --edition-mineral: oklch(0.23 0.006 80);
+  --edition-night: oklch(0.145 0.004 80);
+  --edition-stage: oklch(0.2 0.006 80);
+  --edition-paper: oklch(0.935 0.018 85);
+  --edition-stone: oklch(0.82 0.022 78);
+  --edition-linen: oklch(0.84 0.027 82);
+  --edition-ink: oklch(0.28 0.012 65);
+  --edition-ink-soft: oklch(0.45 0.015 65);
+  --edition-soft: oklch(0.74 0.016 80);
+  --edition-clay: oklch(0.68 0.07 55);
+  --edition-line: oklch(0.73 0.015 80 / 24%);
+  --edition-paper-line: oklch(0.3 0.02 65 / 22%);
+  --edition-object-line: oklch(0.76 0.034 80 / 70%);
+  --edition-cloth: oklch(0.87 0.02 80 / 24%);
+  --edition-iron: oklch(0.33 0.01 70);
+  --edition-wood: oklch(0.6 0.055 65);
+  --edition-lamp: oklch(0.6 0.035 75);
+  --edition-beam: oklch(0.8 0.025 80 / 8%);
+  --edition-paper-beam: oklch(0.7 0.04 75 / 12%);
+  --edition-program: oklch(0.25 0.018 45);
+  --edition-spine: oklch(0.56 0.032 80);
+  --edition-shadow: oklch(0.08 0.003 80 / 50%);
+  --edition-cover-shadow: 12px 22px 40px -12px var(--edition-shadow);
+  --edition-frame-shadow: 0 40px 70px -35px var(--edition-shadow);
   --exhibition-background: oklch(0.18 0.003 80);
   --exhibition-foreground: oklch(0.94 0.01 85);
   --exhibition-muted: oklch(0.76 0.008 85);

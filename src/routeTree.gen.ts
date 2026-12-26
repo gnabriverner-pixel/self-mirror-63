@@ -16,6 +16,7 @@ import { Route as MythRouteImport } from './routes/myth'
 import { Route as DonorArchetypesRouteImport } from './routes/donor.archetypes'
 import { Route as DonorArtifactsRouteImport } from './routes/donor.artifacts'
 import { Route as DonorCosmosRouteImport } from './routes/donor.cosmos'
+import { Route as DonorEditionOfOneRouteImport } from './routes/donor.edition-of-one'
 import { Route as DonorPersonalReliefV2RouteImport } from './routes/donor.personal-relief-v2'
 import { Route as DonorSymbolicPortraitRouteImport } from './routes/donor.symbolic-portrait'
 import { Route as ApiPublicCodeQuestionRouteImport } from './routes/api/public/code-question'
@@ -55,6 +56,11 @@ const DonorCosmosRoute = DonorCosmosRouteImport.update({
   path: '/donor/cosmos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DonorEditionOfOneRoute = DonorEditionOfOneRouteImport.update({
+  id: '/donor/edition-of-one',
+  path: '/donor/edition-of-one',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DonorPersonalReliefV2Route = DonorPersonalReliefV2RouteImport.update({
   id: '/donor/personal-relief-v2',
   path: '/donor/personal-relief-v2',
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/donor/archetypes': typeof DonorArchetypesRoute
   '/donor/artifacts': typeof DonorArtifactsRoute
   '/donor/cosmos': typeof DonorCosmosRoute
+  '/donor/edition-of-one': typeof DonorEditionOfOneRoute
   '/donor/personal-relief-v2': typeof DonorPersonalReliefV2Route
   '/donor/symbolic-portrait': typeof DonorSymbolicPortraitRoute
   '/api/public/code-question': typeof ApiPublicCodeQuestionRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/donor/archetypes': typeof DonorArchetypesRoute
   '/donor/artifacts': typeof DonorArtifactsRoute
   '/donor/cosmos': typeof DonorCosmosRoute
+  '/donor/edition-of-one': typeof DonorEditionOfOneRoute
   '/donor/personal-relief-v2': typeof DonorPersonalReliefV2Route
   '/donor/symbolic-portrait': typeof DonorSymbolicPortraitRoute
   '/api/public/code-question': typeof ApiPublicCodeQuestionRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/donor/archetypes': typeof DonorArchetypesRoute
   '/donor/artifacts': typeof DonorArtifactsRoute
   '/donor/cosmos': typeof DonorCosmosRoute
+  '/donor/edition-of-one': typeof DonorEditionOfOneRoute
   '/donor/personal-relief-v2': typeof DonorPersonalReliefV2Route
   '/donor/symbolic-portrait': typeof DonorSymbolicPortraitRoute
   '/api/public/code-question': typeof ApiPublicCodeQuestionRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/donor/archetypes'
     | '/donor/artifacts'
     | '/donor/cosmos'
+    | '/donor/edition-of-one'
     | '/donor/personal-relief-v2'
     | '/donor/symbolic-portrait'
     | '/api/public/code-question'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/donor/archetypes'
     | '/donor/artifacts'
     | '/donor/cosmos'
+    | '/donor/edition-of-one'
     | '/donor/personal-relief-v2'
     | '/donor/symbolic-portrait'
     | '/api/public/code-question'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/donor/archetypes'
     | '/donor/artifacts'
     | '/donor/cosmos'
+    | '/donor/edition-of-one'
     | '/donor/personal-relief-v2'
     | '/donor/symbolic-portrait'
     | '/api/public/code-question'
@@ -155,6 +167,7 @@ export interface RootRouteChildren {
   DonorArchetypesRoute: typeof DonorArchetypesRoute
   DonorArtifactsRoute: typeof DonorArtifactsRoute
   DonorCosmosRoute: typeof DonorCosmosRoute
+  DonorEditionOfOneRoute: typeof DonorEditionOfOneRoute
   DonorPersonalReliefV2Route: typeof DonorPersonalReliefV2Route
   DonorSymbolicPortraitRoute: typeof DonorSymbolicPortraitRoute
   ApiPublicCodeQuestionRoute: typeof ApiPublicCodeQuestionRoute
@@ -211,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DonorCosmosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/donor/edition-of-one': {
+      id: '/donor/edition-of-one'
+      path: '/donor/edition-of-one'
+      fullPath: '/donor/edition-of-one'
+      preLoaderRoute: typeof DonorEditionOfOneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/donor/personal-relief-v2': {
       id: '/donor/personal-relief-v2'
       path: '/donor/personal-relief-v2'
@@ -243,6 +263,7 @@ const rootRouteChildren: RootRouteChildren = {
   DonorArchetypesRoute: DonorArchetypesRoute,
   DonorArtifactsRoute: DonorArtifactsRoute,
   DonorCosmosRoute: DonorCosmosRoute,
+  DonorEditionOfOneRoute: DonorEditionOfOneRoute,
   DonorPersonalReliefV2Route: DonorPersonalReliefV2Route,
   DonorSymbolicPortraitRoute: DonorSymbolicPortraitRoute,
   ApiPublicCodeQuestionRoute: ApiPublicCodeQuestionRoute,

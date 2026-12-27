@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useHydrated } from "@tanstack/react-router";
 import { ArtifactViewport } from "@/donor/gallery/ArtifactViewport";
 import { EditionWork } from "@/donor/edition-of-one/EditionWork";
+import { TheatreReading } from "@/donor/edition-of-one/TheatreReading";
 import {
   DIRECTIONS,
   DIRECTION_NAMES,
@@ -24,6 +25,7 @@ const keys = [
   "width",
   "nameless",
   "overview",
+  "cycle",
 ] as const;
 function validateSearch(raw: Record<string, unknown>) {
   const result: Partial<Record<(typeof keys)[number], string>> = {};
@@ -63,6 +65,8 @@ function EditionPage() {
   const hydrated = useHydrated();
   const change = (patch: Partial<typeof raw>) =>
     void navigate({ search: (prev) => ({ ...prev, ...patch }), resetScroll: false });
+  if (state.view === "work" && raw.cycle === "after")
+    return <TheatreReading key={state.person} person={state.person} />;
   if (state.view === "work")
     return (
       <EditionWork
@@ -307,6 +311,22 @@ function EditionPage() {
         </div>
       </section>
       <section aria-labelledby="edition-six">
+        <h2>Внутренний театр · после последней реплики</h2>
+        <p>
+          Две предметные партитуры, четыре возможных финала и самостоятельные литературные
+          послесловия. Только вымышленный материал; без озвучки.
+        </p>
+        <div className="eoo-entry-links">
+          {(["marina", "andrey"] as const).map((person) => (
+            <Link
+              key={person}
+              to="/donor/edition-of-one"
+              search={{ view: "work", direction: "theatre", person, cycle: "after" }}
+            >
+              {EDITIONS[person].title} · театр и послесловие ↗
+            </Link>
+          ))}
+        </div>
         <h2 id="edition-six">Шесть самостоятельных произведений</h2>
         <div className="eoo-entry-links">
           {DIRECTIONS.map((direction) => (

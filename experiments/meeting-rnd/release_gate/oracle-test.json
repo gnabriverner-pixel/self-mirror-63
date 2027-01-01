@@ -1,0 +1,24 @@
+{
+  "cases": 100,
+  "checks": 500,
+  "chain_mismatches": 0,
+  "by_position": {
+    "chu": 0,
+    "chv": 0,
+    "chd": 0,
+    "chr": 0,
+    "chi": 0
+  },
+  "root_mismatches": {
+    "chu": 0,
+    "chv": 0,
+    "chd": 0,
+    "chr": 0,
+    "chi": 0
+  },
+  "examples": [],
+  "mode": "archive-oracle",
+  "checkout_sha": null,
+  "reference_sha256": "d2392ff4594038a37f180af597a09c1d95052669ca497a1e0576d350c16e8ab1",
+  "status": "PASS"
+}
